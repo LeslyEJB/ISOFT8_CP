@@ -59,6 +59,23 @@ def comportamiento_borracho(nombre, grupo):
             finally:
                 # Liberar el Lock para que otro grupo pueda jugar.
                 mesa_billar.release()
+                
+        elif accion == "ir al Baño":
+            # El borracho intenta usar el baño de forma individual.
+            print(f"{nombre} ({grupo}) necesita ir al Baño.")
+            
+            # Adquirir el Semáforo: Disminuye el contador interno del semáforo (de 1 a 0).
+            # Si el contador ya es 0, el hilo se bloquea hasta que otro hilo lo libere.
+            baño.acquire()
+            try:
+                print(f"{nombre} ({grupo}) ha entrado al Baño.")
+                # Simula el tiempo que pasa dentro.
+                time.sleep(random.uniform(1, 3))
+                print(f"{nombre} ({grupo}) ha salido del Baño.")
+            finally:
+                # Liberar el Semáforo
+                # permitiendo que otro hilo que esperaba pueda entrar.
+                baño.release()
 
 
 if __name__ == "_main_":
