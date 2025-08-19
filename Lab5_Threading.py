@@ -59,3 +59,40 @@ def comportamiento_borracho(nombre, grupo):
             finally:
                 # Liberar el Lock para que otro grupo pueda jugar.
                 mesa_billar.release()
+
+
+if _name_ == "_main_":
+    print("¡El bar ha abierto! Comienza la noche de borrachos... \n")
+    
+    # REQUERIMIENTO: 3 Grupos De Borrachos De 3 Integrantes Cada Uno.
+    grupos = {"A": ["Juan", "Pedro", "Luis"],
+              "B": ["Carlos", "Miguel", "Jorge"],
+              "C": ["Ana", "Sofía", "Laura"]}
+    
+    # Una lista para guardar todos los hilos que creemos.
+    threads = []
+    
+    # Iteramos sobre el diccionario de grupos para crear los 9 hilos.
+    for nombre_grupo, integrantes in grupos.items():
+        for nombre_integrante in integrantes:
+            # Creamos un objeto Thread.
+            # target: es la función que ejecutará el hilo (nuestra función 'comportamiento_borracho').
+            # args: es una tupla con los argumentos que se le pasarán a la función target.
+            thread = threading.Thread(target=comportamiento_borracho, args=(nombre_integrante, nombre_grupo))
+            
+            # Agregamos el hilo a nuestra lista para poder gestionarlo después.
+            threads.append(thread)
+            
+            # Iniciamos la ejecución del hilo. El programa principal no espera a que termine,
+            # sino que continúa para crear y lanzar el siguiente hilo.
+            thread.start()
+            
+    # Este bucle es para la sincronización del hilo principal.
+    # El hilo principal (el que corre este script) esperará aquí.
+    for thread in threads:
+        # El método join() bloquea al hilo principal hasta que el hilo 'thread' haya terminado su ejecución.
+        # Hacemos esto para todos los hilos para asegurarnos de que la noche termine
+        # (todos los hilos completen sus 5 ciclos) antes de imprimir el mensaje final.
+        thread.join()
+        
+    print("\n\n¡Se acabó la noche! El bar está cerrando. ¡Todos para afuera!")
