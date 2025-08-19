@@ -61,7 +61,7 @@ def comportamiento_borracho(nombre, grupo):
                 mesa_billar.release()
 
 
-if _name_ == "_main_":
+if __name__ == "_main_":
     print("¡El bar ha abierto! Comienza la noche de borrachos... \n")
     
     # REQUERIMIENTO: 3 Grupos De Borrachos De 3 Integrantes Cada Uno.
