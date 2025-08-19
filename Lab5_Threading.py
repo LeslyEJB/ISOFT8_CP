@@ -45,3 +45,17 @@ def comportamiento_borracho(nombre, grupo):
                 # Liberar el Lock
                 # Se usa un bloque try/finally para asegurar que el lock se libere incluso si ocurre un error.
                 rockola.release()
+                
+        elif accion == "jugar Billar":
+            print(f"{nombre} ({grupo}) quiere jugar billar con su grupo.")
+            
+            # Adquirir el Lock de la mesa de billar.
+            mesa_billar.acquire()
+            try:
+                print(f"¡El GRUPO '{grupo}' está jugando en la Mesa de Billar!")
+                # Simula el tiempo del juego.
+                time.sleep(random.uniform(3, 5))
+                print(f"El GRUPO '{grupo}' ha liberado la Mesa de Billar.")
+            finally:
+                # Liberar el Lock para que otro grupo pueda jugar.
+                mesa_billar.release()
