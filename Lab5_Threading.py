@@ -78,7 +78,7 @@ def comportamiento_borracho(nombre, grupo):
                 baño.release()
 
 
-if __name__ == "_main_":
+if __name__ == "__main__":
     print("¡El bar ha abierto! Comienza la noche de borrachos... \n")
     
     # REQUERIMIENTO: 3 Grupos De Borrachos De 3 Integrantes Cada Uno.
